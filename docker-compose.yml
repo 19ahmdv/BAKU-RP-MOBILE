@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: baku_rp
+      POSTGRES_USER: baku
+      POSTGRES_PASSWORD: baku_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baku -d baku_rp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  game:
+    build: ./Backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://baku:baku_password@postgres:5432/baku_rp
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:

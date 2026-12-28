@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+coverage/
+*.log
+*.apk
+*.aab
+*.ipa
+Library/
+Temp/
+Logs/
+obj/
+Build/
+build/
